@@ -1,4 +1,4 @@
-import { PORTFOLIO_ITEMS } from './data.js';
+import { PORTFOLIO_ITEMS, instagramProfile } from './data.js';
 
 const $ = selector => document.querySelector(selector);
 const pad = n => String(n).padStart(2, '0');
@@ -25,7 +25,7 @@ export function createBooking({ el, photo, openDialog, getStudio }) {
   const feedback = $('#feedback');
   const title = $('#dialog-title');
   const drafts = new Map();
-  let pkg, draft, number, hasWA;
+  let pkg, draft, number, hasWA, profile;
 
   function validate() {
     date.min = today();
@@ -35,15 +35,16 @@ export function createBooking({ el, photo, openDialog, getStudio }) {
       : invalid ? 'Lengkapi tanggal sesi atau kosongkan kolom ini.' : '';
     $('#date-error').textContent = problem;
     date.setAttribute('aria-invalid', String(invalid));
-    $('#copy').disabled = invalid || !message.value.trim();
-    if (invalid || !message.value.trim()) {
+    const valid = !invalid && Boolean(message.value.trim());
+    $('#copy').disabled = !valid;
+    if (send.hidden || !valid) {
       send.removeAttribute('href');
       send.setAttribute('aria-disabled', 'true');
-      return false;
+      return valid;
     }
     send.removeAttribute('aria-disabled');
     send.href = hasWA ? 'https://wa.me/' + number + '?text=' + encodeURIComponent(message.value)
-      : getStudio().instagramUrl;
+      : profile.url;
     return true;
   }
 
@@ -107,15 +108,18 @@ export function createBooking({ el, photo, openDialog, getStudio }) {
       : custom ? 'Konsultasi paket khusus' : 'Pertanyaan ketersediaan jadwal';
     number = studio.whatsappNumber?.trim() || '';
     hasWA = /^[1-9]\d{8,14}$/.test(number) && number !== '6281234567890';
-    $('#guide').textContent = hasWA
-      ? 'Kirim pertanyaan lewat WhatsApp. Studio akan mengonfirmasi jadwal dan harga.'
-      : 'Salin pesan lalu kirim lewat DM ' + studio.instagramHandle + '. Jadwal dan harga perlu dikonfirmasi oleh studio.';
-    $('#send span').textContent = hasWA ? 'Buka WhatsApp' : 'Buka Instagram';
+    profile = instagramProfile(studio);
+    send.hidden = !hasWA && !profile;
+    $('#send span').textContent = hasWA ? 'Buka WhatsApp' : profile ? 'Buka Instagram' : '';
+    const guide = $('#guide');
+    if (hasWA) guide.textContent = 'Kirim pertanyaan lewat WhatsApp. Studio akan mengonfirmasi jadwal dan harga.';
+    else if (profile) guide.textContent = 'Salin pesan lalu kirim lewat DM ' + profile.handle + '. Jadwal dan harga perlu dikonfirmasi oleh studio.';
+    else guide.textContent = 'Anda bisa menyunting dan menyalin draf ini. Demo ini tidak mengirim pesan atau memesan jadwal.';
 
     // Draf disimpan di memori tab per paket dan hilang saat halaman dimuat ulang.
     if (!drafts.has(subject)) {
       const greeting = pkg
-        ? 'Halo ' + studio.bookingRecipient + ', saya tertarik dengan ' + subject + ' (mulai ' + pkg.price + '). Boleh cek jadwal dan rincian biayanya?'
+        ? 'Halo, saya tertarik dengan ' + subject + ' (mulai ' + pkg.price + '). Boleh cek jadwal dan rincian biayanya?'
         : custom ? studio.customPackageWaMessage : studio.defaultWaMessage;
       drafts.set(subject, { message: greeting, date: '', venue: '', dateLine: '', placeLine: '' });
     }
@@ -133,13 +137,13 @@ export function createBooking({ el, photo, openDialog, getStudio }) {
   date.oninput = date.onchange = venue.oninput = update;
   date.onfocus = () => { date.min = today(); };
   message.oninput = remember;
-  send.onclick = event => { if (!validate()) event.preventDefault(); };
+  send.onclick = event => { if (send.hidden || !validate()) event.preventDefault(); };
   $('#copy').onclick = async () => {
     if (!validate()) return;
     const value = message.value;
     try {
       await navigator.clipboard.writeText(value);
-      if (message.value === value) feedback.textContent = 'Pesan disalin. Belum ada pesan yang dikirim.';
+      if (message.value === value) feedback.textContent = 'Draf pesan disalin.';
     } catch {
       message.focus();
       message.select();

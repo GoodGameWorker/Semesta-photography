@@ -1,16 +1,15 @@
-// Kontak Instagram dan harga berasal dari konfigurasi studio di repositori.
+// Isi kedua kolom Instagram dengan nama pengguna dan URL profil yang sama untuk mengaktifkannya.
 export const STUDIO_CONFIG = {
   brandName: 'Nuvora Template',
-  bookingRecipient: 'Semesta Photography',
-  instagramHandle: '@semesta.photographyy',
-  instagramUrl: 'https://www.instagram.com/semesta.photographyy',
+  instagramHandle: '',
+  instagramUrl: '',
 
   // [EDIT] Ganti dengan nomor WhatsApp aktif Anda (format internasional 628..., tanpa tanda + atau spasi)
   whatsappNumber: '',
   defaultWaMessage:
-    'Halo Semesta Photography, saya ingin menanyakan ketersediaan jadwal dan konsultasi pemotretan.',
+    'Halo, saya ingin menanyakan ketersediaan jadwal dan konsultasi pemotretan.',
   customPackageWaMessage:
-    'Halo Semesta Photography, saya tertarik untuk mendiskusikan paket fotografi custom sesuai kebutuhan acara saya.',
+    'Halo, saya tertarik untuk mendiskusikan paket fotografi custom sesuai kebutuhan acara saya.',
 
   domicileShort: 'Fotografi editorial',
   copyrightYear: 2026,
@@ -42,6 +41,14 @@ export const STUDIO_CONFIG = {
     ],
   },
 };
+
+export function instagramProfile(config) {
+  const name = config.instagramHandle?.trim().replace(/^@/, '');
+  const url = config.instagramUrl?.trim();
+  const match = url?.match(/^https:\/\/(?:www\.)?instagram\.com\/([a-z0-9_][a-z0-9_.]{0,29})\/?(?:[?#].*)?$/i);
+  if (!match || match[1].toLowerCase() !== name?.toLowerCase() || name.endsWith('.') || name.includes('..')) return null;
+  return { handle: '@' + name, url };
+}
 
 export const PORTFOLIO_CATEGORIES = ['Semua', 'Wedding', 'Prewedding', 'Wisuda', 'Event'];
 

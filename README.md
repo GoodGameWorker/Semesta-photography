@@ -18,13 +18,13 @@ Buka folder yang memuat `index.html` di server HTTP lokal, misalnya Live Server.
 
 - Buka bagian `#pricelist` untuk langsung membandingkan empat paket. Di layar lebar, arahkan kursor ke kartu. Pada layar sempit, geser mendatar, ketuk sisi kartu berikutnya, atau gunakan tombol panah dan indikator. Saat fokus ada di karusel, tekan panah kiri atau kanan untuk berpindah, Home untuk ke awal, dan End untuk ke akhir.
 - Klik foto atau Detail untuk melihat fasilitas. Pilih Tanya Paket untuk menyiapkan pesan. Tanggal dan lokasi boleh dikosongkan. Tanggal paling awal mengikuti tanggal lokal perangkat. Informasi sesi akan ditambahkan ke pesan, yang tetap dapat disunting sebelum disalin.
-- Setiap paket memiliki draf terpisah selama halaman terbuka. Draf hilang saat dimuat ulang. Situs tidak memeriksa kalender studio atau memesan slot. Tombol Salin Pesan menyalin isi kolom pesan dan tautan Instagram membuka profil studio.
+- Setiap paket memiliki draf terpisah selama halaman terbuka. Draf hilang saat dimuat ulang. Situs tidak memeriksa kalender studio atau memesan slot. Tombol Salin Pesan menyalin isi kolom pesan.
 - Foto tiap paket merujuk ke ID galeri melalui `PRICELIST_PACKAGES[].photo`. Atur komposisi di `css/packages.css`. Logika pemilihan dan dialog ada di `js/packages.js` dan `js/booking.js`.
 
 ## Konten dan pemesanan
 
 - Kelola konten di `js/data.js`. Nomor WhatsApp sengaja kosong. Setelah memperoleh nomor resmi, isi `STUDIO_CONFIG.whatsappNumber` dengan digit internasional tanpa spasi dan tanpa tanda plus. Nomor contoh lama diblokir. Muat ulang halaman agar semua dialog pemesanan otomatis menggunakan WhatsApp.
-- Jika nomor kosong atau tidak sesuai format, pengunjung dapat menyalin pesan dan membuka profil Instagram dari repositori. Pesan perlu dikirim sendiri. Tombol Cek Jadwal menyiapkan pertanyaan untuk studio. Ketersediaan jadwal dikonfirmasi oleh studio.
+- Instagram dan WhatsApp kosong secara bawaan. Dalam mode demo, pengunjung hanya bisa menyunting dan menyalin draf. Untuk mengaktifkan Instagram, isi `STUDIO_CONFIG.instagramHandle` dan `STUDIO_CONFIG.instagramUrl` dengan nama pengguna dan URL profil HTTPS yang sesuai. Jika kedua kanal aktif, dialog mengutamakan WhatsApp.
 - Di `PRICELIST_PACKAGES`, samakan ringkasan `duration` dan `edited` dengan daftar `features` setiap kali rincian paket berubah.
 - Data galeri, paket, dan profil studio dimuat secara independen. Bila satu bagian gagal dimuat, tombol Coba lagi hanya memuat ulang bagian tersebut.
 

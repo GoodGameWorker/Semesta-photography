@@ -2,7 +2,7 @@ import { packageShelf } from './packages.js';
 import { createBooking } from './booking.js';
 import {
   STUDIO_CONFIG, PORTFOLIO_CATEGORIES, fetchStudioConfig, fetchPortfolio,
-  fetchPackages,
+  fetchPackages, instagramProfile,
 } from './data.js';
 import { createSlideshow, initMotion, stage, clearStage, changePhoto, parallax } from './motion.js';
 
@@ -153,8 +153,12 @@ function renderStudio(data) {
   $('#about-label').textContent = about.eyebrow;
   photo($('#studio-photo'), about.imageUrl, about.imageAlt, { lazy: true });
   $('#about').replaceChildren(...about.paragraphs.map(line => el('p', line)));
-  $('[data-instagram]').href = data.instagramUrl;
-  $('#handle').textContent = data.instagramHandle;
+  const profile = instagramProfile(data);
+  const link = $('[data-instagram]');
+  link.hidden = !profile;
+  if (profile) link.href = profile.url;
+  else link.removeAttribute('href');
+  $('#handle').textContent = profile?.handle || '';
   $('#credit').textContent = '© ' + data.copyrightYear + ' ' + data.brandName;
   studio = data;
   slideshow.configure(studio.hero, portfolio);
