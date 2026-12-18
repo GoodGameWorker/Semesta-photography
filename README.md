@@ -1,6 +1,6 @@
-# Semesta Photography · Edisi Editorial
+# Nuvora Template · Edisi Editorial
 
-[Situs Semesta Photography](https://goodgameworker.github.io/Semesta-photography/) menggunakan HTML, CSS, dan modul JavaScript tanpa tahap build. Berkas di akar cabang `main` dapat disajikan langsung lewat GitHub Pages. Semua aset memakai jalur relatif.
+[Situs Nuvora Template](https://goodgameworker.github.io/Semesta-photography/) menggunakan HTML, CSS, dan modul JavaScript tanpa tahap build. Berkas di akar cabang `main` dapat disajikan langsung lewat GitHub Pages. Semua aset memakai jalur relatif.
 
 ## Menjalankan situs
 

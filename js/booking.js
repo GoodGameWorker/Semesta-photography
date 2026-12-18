@@ -115,7 +115,7 @@ export function createBooking({ el, photo, openDialog, getStudio }) {
     // Draf disimpan di memori tab per paket dan hilang saat halaman dimuat ulang.
     if (!drafts.has(subject)) {
       const greeting = pkg
-        ? 'Halo ' + studio.brandName + ', saya tertarik dengan ' + subject + ' (mulai ' + pkg.price + '). Boleh cek jadwal dan rincian biayanya?'
+        ? 'Halo ' + studio.bookingRecipient + ', saya tertarik dengan ' + subject + ' (mulai ' + pkg.price + '). Boleh cek jadwal dan rincian biayanya?'
         : custom ? studio.customPackageWaMessage : studio.defaultWaMessage;
       drafts.set(subject, { message: greeting, date: '', venue: '', dateLine: '', placeLine: '' });
     }

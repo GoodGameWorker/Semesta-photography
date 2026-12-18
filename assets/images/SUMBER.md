@@ -1,4 +1,4 @@
-# Kredit foto · Semesta Photography
+# Kredit foto · Nuvora Template
 
 Seluruh foto di situs ini merupakan ilustrasi dari [Unsplash](https://unsplash.com/). Foto berasal dari daftar contoh Semesta Photography pada [versi awal situs](https://github.com/GoodGameWorker/Semesta-photography/blob/47c449744e7acc13802fae92db038c7b5dd62e2e/js/data.js), bukan dokumentasi klien studio. Tautan berikut mengarah ke setiap foto sumber.
 

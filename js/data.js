@@ -1,6 +1,7 @@
 // Kontak Instagram dan harga berasal dari konfigurasi studio di repositori.
 export const STUDIO_CONFIG = {
-  brandName: 'Semesta Photography',
+  brandName: 'Nuvora Template',
+  bookingRecipient: 'Semesta Photography',
   instagramHandle: '@semesta.photographyy',
   instagramUrl: 'https://www.instagram.com/semesta.photographyy',
 
@@ -37,7 +38,7 @@ export const STUDIO_CONFIG = {
     imageAlt: 'Kamera analog dan foto cetak di atas peta',
     paragraphs: [
       'Kami menyukai jeda kecil di tengah perayaan. Tatapan sebelum akad, tangan yang saling menggenggam, tawa setelah toga dilempar ke udara.',
-      'Di Semesta Photography, kami memadukan arahan pose dengan pendekatan dokumenter. Ada waktu untuk menata cahaya, ada waktu untuk membiarkan momen berjalan sendiri.',
+      'Di Nuvora Template, kami memadukan arahan pose dengan pendekatan dokumenter. Ada waktu untuk menata cahaya, ada waktu untuk membiarkan momen berjalan sendiri.',
     ],
   },
 };
