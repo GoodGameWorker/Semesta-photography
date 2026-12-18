@@ -1,0 +1,410 @@
+/* Bidang foto, cahaya, dan orbit tipis yang berulang di seluruh halaman. */
+:root { --ink: #10100e; --gold: #e8c58d; --champagne: #f1d4a6; --edge-light: #e3c79773 }
+body { background: var(--ink) }
+#header.solid { background: var(--ink); border: none }
+.contact-link { border: 0; padding: 0; gap: 14px }
+.contact-link svg, #next-frame svg {
+  box-sizing: content-box; width: 17px; height: 17px; padding: 11px; border-radius: 50%;
+  border: 1px solid var(--edge-light);
+}
+.contact-link:hover { background: transparent; color: var(--gold) }
+.contact-link:hover svg { background: var(--champagne); color: var(--ink) }
+#hero {
+  min-height: max(676px,100svh); position: relative; padding: 0;
+  background: var(--ink); align-items: center;
+}
+#hero::before {
+  background: linear-gradient(180deg,#0c0b0ad6,transparent 24%,transparent 59%,#0e0c0a38 73%,var(--ink) 100%),
+    linear-gradient(90deg,#0c0b09b0,transparent 64%);
+}
+#cover, #cover > div { background: var(--ink) }
+#cover [data-scene="pw-03"] { background: linear-gradient(100deg,#120f0bea,#211711a6 46%,#171510),url('../assets/images/hero.jpg') 50% 45%/cover }
+#cover [data-scene="pw-03"] img, #cover > img {
+  inset: 0 0 auto auto; width: 70%; height: 100%; object-position: 50% 26%;
+  transform-origin: 50% 32%;
+  mask-image: linear-gradient(90deg,transparent, #000 47%);
+}
+#cover [data-scene="pw-03"]::after {
+  background: linear-gradient(120deg,#371f0980,transparent 59%, #2b190920),
+              linear-gradient(90deg,#09090700 62%,#0a0b0a55);
+}
+#cover [data-scene="hero"]::after {
+  content:''; position:absolute; inset:0; background: linear-gradient(90deg,#100e0bc4,transparent 72%);
+}
+#cover [data-scene="ws-02"]::after {
+  background: linear-gradient(102deg,#0d0c0be6,#2118098c 38%,transparent 68%),linear-gradient(#100e0c61,transparent 34%);
+}
+#cover [data-scene="ev-03"]::after {
+  background: linear-gradient(108deg,#0c0b0af5,#0c0b0a8a 43%,transparent 75%);
+}
+.skyline {
+  position: absolute; z-index: 0; left: 44%; width: 46%; height: 106%; top: 8%;
+  border-radius: 50%; transform: rotate(28deg); pointer-events: none;
+}
+.skyline::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit;
+  border: 1px solid #ffe2a951; border-bottom-color: transparent;
+  mask-image: linear-gradient(#000 0%, #000 60%, transparent 82%);
+}
+.skyline i, .spread::after, .studio-still::after {
+  width: 28px; aspect-ratio: 1; background: var(--champagne); display: block;
+  position: absolute; clip-path: polygon(50% 0,55% 34%,64% 44%,100% 50%,65% 55%,55% 65%,50% 100%,45% 65%,35% 55%,0 50%,35% 45%,45% 35%);
+}
+.skyline i:first-child { top: 16%; left: 12.9%; transform: translate(-50%,-50%) rotate(-28deg) }
+.skyline i:last-child { width: 16px; top: 39%; right: 1.2%; transform: translate(50%,-50%) rotate(-28deg) }
+.hero-content { position: relative; min-height: inherit; display: flex; align-items: center; padding-block: 108px 95px }
+.hero-type { position: relative; z-index: 1 }
+#location { letter-spacing: .28em }
+#hero h1 {
+  font: 500 clamp(84px,min(9.3vw,17svh),169px)/.9 var(--serif); letter-spacing: -.052em;
+  margin: 34px 0 36px -5px;
+}
+#tagline { position: relative; z-index: 1 }
+#light {
+  font-size: 1.22em; font-weight: 400; display: block; margin: -.07em 0 0 .53em;
+  line-height: .93; color: var(--champagne); letter-spacing: -.057em;
+}
+#accent { display: block; font-size: .395em; letter-spacing: -.03em; margin: .29em 0 0 2.65em; line-height: 1.12 }
+#hero .actions { align-items: center; gap: 30px }
+#hero .button, .contact .button { border-radius: 99px; gap: 15px }
+#hero .primary, .contact .primary { background: var(--champagne); padding-inline: 26px; min-height: 54px }
+#hero .button:not(.primary) { background: none; padding: 0; border: none; gap: 11px }
+#hero .button:not(.primary) svg { color: var(--gold) }
+#hero .button:not(.primary):hover { color: var(--gold) }
+#hero .primary:hover, .contact .primary:hover { background: #fff1cf }
+#next-frame {
+  position: absolute; right: 1.2%; bottom: 24%; width: clamp(115px,11.4vw,188px);
+  aspect-ratio: .82; border-radius: 55% 45% 50% 50%; transform: rotate(13deg);
+  padding: 6px; border: 1px solid #f3d097a8;
+}
+#next-frame span, #next-frame img { display: block; width: 100%; height: 100%; border-radius: inherit; overflow: hidden }
+#next-frame img { object-fit: cover; object-position: 62% 45%; transform: scale(1.2) rotate(-13deg) }
+#next-frame svg {
+  position: absolute; right: -2px; bottom: 7%; background: var(--champagne); color: var(--ink);
+  transform: rotate(-13deg); border: none;
+}
+#hero .slider { position: absolute; right: 0; bottom: clamp(44px,9svh,120px); margin: 0; gap: 13px }
+.slide-info { margin-right: 8px }
+.slider button { background: transparent; border-color: #f8ebd074 }
+#playback { border: 0; width: 30px }
+#playback.paused { background: none }
+.slider .circle:hover { color: var(--ink); background: var(--gold) }
+#playback:hover { color: var(--gold); background: transparent }
+#hero .track { width: clamp(65px,7vw,117px) }
+#category { font-size: 11px; letter-spacing: .23em }
+
+/* Portofolio. Satu bentang foto, satu potret tinggi, dan satu detail yang bertumpuk. */
+#portfolio { padding-block: clamp(44px, 6svh, 80px) 66px; position: relative; isolation: isolate }
+#portfolio .section-top { align-items: center; margin-bottom: 0 }
+#gallery-title, #prices-title, #about-title { font-size: clamp(62px,6.15vw,104px); line-height: .98; margin-top: 7px; letter-spacing: -.05em }
+#gallery-title em, #prices-title em, #about-title em, .contact h2 em { color: var(--champagne); font-weight: 400 }
+#filters { align-self: flex-end; padding-bottom: 6px }
+#filters button[aria-pressed=true]::after { background: linear-gradient(90deg,transparent,var(--gold),transparent) }
+.credit-note { margin: 10px 0 22px; font-size: 12px; color: var(--soft); display: flex; gap: 4px }
+.credit-note a { color: var(--champagne); display: inline-flex; align-items: center; gap: 4px }
+.credit-note svg { width: 13px; height: 13px }
+#grid { gap: clamp(36px, 5vw, 86px) }
+#grid .spread {
+  position: relative; display: block; isolation: isolate;
+  height: clamp(437px,min(39vw,62svh),700px); aspect-ratio: auto;
+}
+.spread::after { content: ''; width: 38px; left: 63%; top: 6%; pointer-events: none }
+.spread::before {
+  position: absolute; inset: 0 0 0 auto; width: 32%; content: ''; pointer-events:none;
+  border: 1px solid #edcb9447; border-bottom: 0; border-radius: 52% 52% 0 0;
+  transform: rotate(6deg); z-index: -1; mask-image: linear-gradient(#000, transparent 85%);
+}
+#grid .card {
+  display: block; background: transparent;
+  position: absolute; overflow: visible; height: auto; width: auto;
+}
+#grid .card:first-child { inset: 1% 36% 6% -6% }
+#grid .card:first-child img {
+  object-position: 50% 53%; border-radius: 6% 48% 6% 0 / 9% 64% 8% 0;
+  mask-image: linear-gradient(180deg,#000 55%, #000a 75%,transparent);
+}
+#grid .card:first-child::before {
+  content: ''; position: absolute; inset: 0; z-index: 1; border-radius: 6% 48% 6% 0 / 9% 64% 8% 0;
+  background: linear-gradient(90deg, var(--ink), transparent 28%), linear-gradient(transparent 44%, #10100e15, var(--ink));
+  pointer-events: none;
+}
+#grid .card:nth-child(2) {
+  z-index: 3; width: 20%; left: 51%; bottom: 1%; aspect-ratio: 1.06; border-radius: 50%;
+  box-shadow: 0 20px 50px #0a090866; background: var(--ink);
+}
+#grid .card:nth-child(2) img { border-radius: 50%; border: 6px solid var(--ink) }
+#grid .card:nth-child(2)::before {
+  content: ''; position: absolute; z-index: 2; border-radius: 50%; inset: 2% -6%;
+  border: 1px solid #ecd0999e; transform: rotate(-30deg);
+}
+#grid .card:nth-child(3) { inset: 3% 1% 13% 69%; z-index: 2; border-radius: 50% 50% 0 0 / 46% 46% 0 0 }
+#grid .card:nth-child(3) img { border-radius: inherit; object-position: 50% 36% }
+#grid .info {
+  z-index: 2; padding: 0; inset: auto auto 0 8%; background: transparent;
+  width: 70%; color: var(--paper); font: 500 clamp(38px,4.3vw,76px)/.99 var(--serif);
+  letter-spacing: -.04em; text-shadow: 0 3px 20px #000a;
+}
+#grid .info small { margin-bottom: 9px; font-size: 10px; letter-spacing: .25em }
+#grid .card:nth-child(2) .info { display: none }
+#grid .card:nth-child(3) .info {
+  inset: auto auto -13% 7%; width: 106%; font: italic 500 clamp(26px,2.35vw,45px)/1.06 var(--serif);
+  color: var(--champagne); letter-spacing: -.025em;
+}
+#grid .card:nth-child(3) small { display: none }
+#grid .missing { position: absolute; inset: 34% 0 auto }
+#more, #from-gallery { margin-top: 24px; font-size: 14px; border-color: var(--edge-light) }
+#grid .spread:nth-child(even) { transform: scaleX(-1) }
+#grid .spread:nth-child(even) .card img, #grid .spread:nth-child(even) .missing { transform: scaleX(-1) }
+#grid .spread:nth-child(even) .info { transform: scaleX(-1); text-align: right }
+#grid .spread:nth-child(even) .card:first-child img { border-radius: 48% 6% 0 6% / 64% 9% 0 8% }
+
+/* Koleksi paket menyatu dengan warna latar, tanpa panel harga terpisah. */
+#pricelist {
+  background: radial-gradient(ellipse at 27% 55%,#33291c9c,transparent 65%), var(--ink);
+  border: 0; --edge: max(5vw, (100vw - 1520px)/2);
+  padding-block: clamp(30px, 4.2svh, 54px) 32px;
+}
+#pricelist .section-top { margin-bottom: 15px }
+#pricelist #prices-title { font-size: clamp(55px,5.15vw,85px) }
+.pack-face { border-radius: 0; background: transparent; box-shadow: none; overflow: visible }
+.pack-face::after { border: 0; border-top: 1px solid transparent; border-radius: 52% 48% 0 0 / 23% 25% 0 0; inset: -5px 1% 0 }
+.chosen .pack-face::after { border-top-color: #f4cd87d6 }
+.pack-face::before { inset: -9px auto auto 50%; width: 9px; height: 9px; background: var(--gold); border-radius: 50% }
+.pack-image { border-radius: 52% 48% 0 0 / 23% 25% 0 0; mask-image: linear-gradient(#000 45%, #000a 61%, transparent 87%) }
+.package:nth-child(even):not(.chosen) .pack-image { border-radius: 49% 51% 0 0 / 38% 39% 0 0; top: 6% }
+.package:nth-child(3):not(.chosen) .pack-image { border-radius: 67% 33% 0 0 / 34% 28% 0 0; top: 2% }
+.package:nth-child(4):not(.chosen) .pack-image { border-radius: 31% 69% 0 0 / 20% 30% 0 0; top: 9% }
+.pack-image img { height: 92%; object-position: 50% 35% }
+[data-key="pkg-wedding"] .pack-image img { object-position: 48% 35% }
+[data-key="pkg-wisuda"] .pack-image img { height: 66% }
+[data-key="pkg-event"] .pack-image img { height: 70% }
+.pack-image::after, [data-key="pkg-event"] .pack-image::after, [data-key="pkg-wisuda"] .pack-image::after {
+  background: linear-gradient(transparent 32%,#10100e54 47%,#10100edb 65%,#10100e 77%);
+}
+.pack-caption { inset: auto var(--pad) 7px }
+.pack-caption h3 { font-size: clamp(36px, 3.35vw,58px); margin: 0 0 13px; letter-spacing: -.045em }
+.chosen .pack-caption h3 { font-style: italic; color: #ffedcb }
+.glass, .chosen .glass { padding: 0; border: none; box-shadow: none; backdrop-filter: none; background: none }
+.rate { display: flex; flex-direction: column; align-items: start; gap: 2px }
+.rate strong { font-size: clamp(22px,1.8vw,29px); letter-spacing: -.03em; color: var(--paper) }
+.rate small { font-size: 11px; color: var(--soft) }
+.specs { margin: 7px 0 14px; gap: 14px }
+.popular {
+  top: 12%; left: 5%; border-radius: 0 99px 99px 0; padding: 0 14px 0 9px; min-height: 29px;
+  background: var(--champagne); color: var(--ink); transform: translateX(-13%);
+}
+.open-detail span {
+  top: auto; bottom: 10px; right: var(--pad); padding: 0; min-height: 40px;
+  color: #f9f3eb; background: none; border: 0; border-radius: 0; gap: 4px;
+}
+.open-detail span svg { color: var(--gold); width: 16px }
+.open-detail:is(:hover,:focus-visible) span { color: var(--gold); background: none }
+.open-detail:focus-visible { outline: 0 }
+.open-detail:focus-visible span { outline: 2px solid var(--gold); outline-offset: 2px }
+#packages .ask {
+  padding: 0 0 0 1px; width: auto; min-height: 42px; border: 0; border-radius: 0; gap: 9px;
+  background: transparent; color: var(--champagne); border-bottom: 1px solid var(--edge-light);
+}
+#packages .chosen .ask {
+  background: var(--champagne); color: var(--ink); border-radius: 99px; padding-inline: clamp(14px,1.6vw,26px);
+  border-bottom: none; min-height: 46px;
+}
+#packages .chosen .ask:hover { background: #fff0cf }
+#packages .ask:focus-visible { outline-offset: 2px }
+#packages .pack-caption { pointer-events: none }
+#packages .ask { pointer-events: auto }
+.custom { margin-top: 10px }
+#inquiry, #planner .button, #proceed { border-radius: 25px }
+.booking-art { border-radius: 0 0 105px 0 }
+#inquiry { background: linear-gradient(130deg,#28231d,#131310) }
+
+/* Studio, lalu latar penuh pada bagian kontak. */
+#tentang { padding-block: clamp(66px,10svh,150px) clamp(84px,13svh,180px) }
+.profile { grid-template-columns: 48% 43%; gap: 9%; position: relative }
+.studio-still { position: relative; width: 100%; aspect-ratio: 1.08 }
+#studio-photo {
+  position: absolute; inset: 0 11% 5% 0; aspect-ratio: auto;
+  border-radius: 51% 49% 6% 45% / 57% 47% 12% 40%;
+}
+#studio-photo img { object-position: 68% 44% }
+.studio-inset { position: absolute; inset: auto -1% -6% auto; width: 43%; aspect-ratio: .84; object-fit: cover; border-radius: 55% 45% 51% 49%; transform: rotate(10deg); border: 6px solid var(--ink) }
+.studio-still::before {
+  content: ''; position: absolute; inset: -4% 13% 2% -1.5%; transform: rotate(-11deg);
+  border: 1px solid var(--edge-light); border-radius: 50%;
+}
+.studio-still::after { content: ''; width: 32px; top: 9%; left: 12% }
+.seal { position: absolute; right: 8%; top: 8%; width: 15% }
+#about-title { margin: 24px 0; font-size: clamp(60px,6.7vw,115px); line-height: .88 }
+#about-title em { display: block; margin-left: 11% }
+#about p + p { margin: 14px 0 20px }
+#about { font-size: clamp(14px,1.1vw,17px); line-height: 1.83 }
+#kontak {
+  position: relative; isolation: isolate; border: none;
+  background: linear-gradient(var(--ink), #0c0b0977 35%,#0d0c0ba1 70%,var(--ink)),
+    linear-gradient(90deg,#0f0d0be6,transparent 71%), url('../assets/images/hero.jpg') center 43%/cover;
+}
+.contact { padding-block: clamp(115px,18svh,216px) 85px; grid-template-columns: 65% 30%; gap: 5%; align-items: end }
+.contact h2 { font-size: clamp(78px,9.25vw,165px); line-height: .88; letter-spacing: -.055em; margin: 32px 0 42px }
+.contact h2 em { display: block; width: max-content; margin-left: .35em }
+.social { padding-bottom: 12px }
+.contact .social p { max-width: 33ch; color: #f1e9db }
+.social a { color: var(--champagne); font-weight: 500; font-size: clamp(16px,1.4vw,24px); margin-top: 17px }
+.copyright { flex-wrap: wrap; gap: 12px }
+.copyright .source-link { gap: 5px }
+.source-link svg { width: 14px; height: 14px }
+
+@media (prefers-reduced-motion:no-preference) {
+  #next-frame img { transition: transform .65s }
+  #next-frame:hover img { transform: scale(1.3) rotate(-13deg) }
+  #next-frame:hover svg { background: #fff2da }
+  #grid .card:hover img { scale: 1.025; transform: none }
+  #grid .spread:nth-child(even) .card:hover img { transform: scaleX(-1) }
+  #grid .card img { transition: scale .6s }
+  #grid .card:hover .info > * { transform: translateY(-3px) }
+  .pack-image { transition: top .55s,border-radius .56s }
+}
+@media (min-width:1080px) and (max-width:1260px) {
+  #pricelist { --edge: 3.7vw }
+  #packages { gap: 12px }
+  #packages .specs { gap: 9px }
+  .pack-caption h3 { font-size: 34px }
+  #packages .chosen .ask { padding-inline: 15px }
+}
+@media (max-width:1079px) {
+  #packages { padding-top: 10px }
+  #packages .package:not(.chosen) .ask { pointer-events:none }
+  .package:not(.chosen) .pack-face { background: linear-gradient(transparent 65%, #352c2055) }
+  #pricelist .package:not(.chosen) .pack-image { top: 7%; border-radius: 65px 45% 0 0 }
+  #pricelist .package:not(.chosen) .peek-name { color: var(--champagne); bottom: 16px }
+  #pricelist .chosen .pack-caption h3 { font-size: clamp(49px, 10vw, 69px); margin-bottom: 10px; transform: none }
+  .pack-caption { bottom: 2px }
+  .open-detail span { bottom: 6px; font-size: 14px }
+  #packages .chosen .ask { padding-inline: 24px }
+  .pack-nav .circle { width: 42px; height: 42px }
+  #packages .popular { top: 14%; left: 4% }
+  #packages .pack-image { border-radius: 52% 48% 0 0 / 24% 24% 0 0 }
+  #packages .rate small { display: inline }
+  #packages .rate { flex-direction: row; align-items: baseline; gap: 8px }
+  #packages .specs { margin-bottom: 13px }
+  #packages .package[data-key="pkg-wedding"] img { object-position: center 30% }
+  #packages .package[data-key="pkg-prewedding"] img { object-position: center 29% }
+  .pack-dots:not(:empty) { margin-top: 0 }
+  .custom { margin-top: 0 }
+  #hero .slider { bottom: 7svh }
+  .contact { grid-template-columns: 60% 36%; gap: 4% }
+  #grid .card:nth-child(3) .info { width: 100%; font-size: 25px; left: 2% }
+  #grid .card:nth-child(2) { bottom: 6% }
+  .skyline { width: 53%; height: 102%; left: 40% }
+  #hero h1 { font-size: 9.65vw }
+  #next-frame { right: 0; bottom: 23% }
+}
+@media (max-width:850px) {
+  #hero { min-height: max(675px,100svh) }
+  .hero-content { display: flex; align-items: end; padding-block: 200px 155px }
+  #hero h1 { font-size: clamp(75px, 11.9vw, 105px); margin-block: 21px 27px }
+  #accent { font-size: .42em; margin-left: 1.8em }
+  #hero::before { background: linear-gradient(#100e0cc9,transparent 28%,#0c0b092b 46%,#0e0d0bd9 79%,var(--ink)),linear-gradient(98deg,#110f0cc2,transparent 74%) }
+  #cover [data-scene="pw-03"] img, #cover > img { width: 91%; height: 100%; object-position: center 20%; mask-image: linear-gradient(90deg,transparent,#000 38%) }
+  #cover [data-scene="pw-03"]::after { background: linear-gradient(100deg,#1e150e99,transparent 55%) }
+  .skyline { left: 27%; width: 72%; height: 87%; top: 10%; transform: rotate(20deg) }
+  #next-frame { bottom: 25%; width: 15vw }
+  #hero .slider { width: 100%; bottom: 48px }
+  #hero .slide-info { margin-right: auto }
+  .contact-link { margin-right: 10px }
+  #portfolio .section-top { align-items: start; gap: 9px }
+  #filters { align-self: start; padding: 0; width: 100%; justify-content: space-between }
+  .credit-note { margin: 8px 0 16px; font-size: 11px }
+  #grid .spread { height: clamp(400px,68vw,510px) }
+  #grid .card:first-child { inset: 0 22% 24% -6% }
+  #grid .card:first-child img { object-position: 64% center }
+  #grid .card:first-child .info { inset: auto auto -24% 7%; width: 58%; font-size: 5.5vw }
+  #grid .card:nth-child(2) { bottom: auto; top: 3%; left: 68%; width: 29% }
+  #grid .card:nth-child(3) { inset: 28% 0 0 57%; box-shadow: 0 0 0 4px var(--ink) }
+  #grid .card:nth-child(3) .info { display: none }
+  .spread::after { left: 6%; top: 5%; z-index: 3; width: 27px }
+  .spread::before { inset: 23% 0 0 auto; width: 43%; z-index: 1; pointer-events: none }
+  .profile { grid-template-columns: 45% 49%; gap: 6% }
+  #about-title { font-size: 56px }
+  .contact h2 { font-size: 9vw }
+  .contact { padding-block: 116px 66px }
+  .social a { font-size: 14px; gap: 7px }
+}
+@media (max-width:650px) {
+  .contact-link { gap: 6px; margin-right: 4px }
+  .contact-link svg { width: 15px; padding: 0; border: none }
+  #hero { min-height: max(661px, 100svh) }
+  .hero-content { padding-block: 208px 132px }
+  #hero::before { background: linear-gradient(#100e0ccd,transparent 25%,#17100b08 33%,#18110e94 52%,#100e0bea 83%,var(--ink)) }
+  #cover [data-scene="pw-03"] img, #cover > img { width: 100%; height: 87%; object-position: 44% 30%; mask-image: linear-gradient(#000 72%, transparent) }
+  #cover [data-scene="pw-03"]::after { background: linear-gradient(70deg,#1e140966,transparent 70%) }
+  #cover [data-scene="hero"]::after { background: linear-gradient(0deg,#100e0c94,transparent 80%) }
+  #cover [data-scene="hero"] img { object-position: 63% top }
+  #cover [data-scene="ws-02"] img { height: 79%; object-position: 61% 30% }
+  .skyline { height: 69%; width: 86%; top: 8%; left: 7%; transform: rotate(26deg) }
+  #location { font-size: 9px; letter-spacing: .22em }
+  #hero h1 { font-size: clamp(60px,min(16.8vw,10.2svh),95px); margin: 21px 0 26px -2px }
+  #light { margin-left: .35em }
+  #accent { margin: .38em 0 0 .86em; font-size: .45em }
+  #hero .actions { gap: 23px; flex-wrap: nowrap }
+  #hero .button { gap: 10px; font-size: 13px; flex: none }
+  #hero .primary { padding-inline: 20px; min-height: 48px }
+  #hero .button:not(.primary) { gap: 7px }
+  #hero .slider { bottom: 33px; gap: 9px }
+  #hero .track { width: 16vw }
+  #category { font-size: 9px }
+  #hero .slider .circle { width: 42px; height: 42px }
+  #next-frame { width: clamp(63px,17vw,95px); bottom: 40%; right: 1%; padding: 3px }
+  #next-frame svg { width: 12px; height: 12px; padding: 5px; bottom: 0 }
+  #portfolio { padding-block: 38px 35px }
+  #gallery-title, #pricelist #prices-title { font-size: clamp(42px, 12.4vw, 65px) }
+  #gallery-title { font-size: 60px }
+  #grid .spread { height: clamp(365px,92vw,496px) }
+  #grid .card:first-child { inset: 0 9% 34% -6% }
+  #grid .card:first-child .info { inset: auto auto -43% 6%; width: 48%; font-size: clamp(27px,6.4vw,39px) }
+  #grid .card:first-child .info small { font-size: 8px; margin-bottom: 6px }
+  #grid .card:nth-child(3) { inset: 41% 0 0 53% }
+  #grid .card:nth-child(2) { top: 6%; left: 70%; width: 30% }
+  #grid .card:nth-child(2) img { border-width: 3px }
+  .spread::before { width: 47%; top: 40% }
+  #pricelist .section-top { margin-bottom: 8px }
+  #pricelist { padding-block: 26px }
+  #pricelist .pack-nav { gap: 6px }
+  .pack-nav .circle { width: 38px; height: 38px }
+  #packages .chosen .pack-caption h3 { font-size: clamp(44px,12.4vw,58px); margin-bottom: 8px }
+  #packages .chosen .ask { padding-inline: 21px }
+  .booking-art { border-radius: 0 0 65px 0 }
+  #tentang { padding: 40px 0 0 }
+  .profile { grid-template-columns: 1fr; gap: 46px }
+  .studio-still { width: 94%; max-width: 420px; margin-inline: auto }
+  #studio-photo { margin: 0 }
+  #about-title { font-size: 16vw; margin: 18px 0 24px }
+  #about-title em { margin-left: 17% }
+  .contact { grid-template-columns: 1fr; padding: 98px 0 42px; gap: 38px }
+  .contact h2 { margin: 23px 0 30px; font-size: 15vw }
+  .contact .primary { min-height: 46px }
+  .social a { font-size: 17px; margin-top: 10px }
+  .copyright .source-link { width: 100%; order: 3 }
+}
+@media (max-width:370px) {
+  #hero .actions { gap: 14px }
+  #hero .hero-content { padding-bottom: 114px }
+  #hero .slider { bottom: 24px }
+  #hero .button { font-size: 12px }
+  #hero .primary { padding-inline: 15px }
+  #hero .slider { gap: 4px }
+  #hero .track { width: 43px }
+  #hero .slide-count { gap: 6px }
+  #next-frame { width: 51px }
+  #pricelist #prices-title { font-size: 36px }
+  .pack-nav .circle { width: 35px; height: 35px }
+  #packages .chosen .ask { padding-inline: 15px }
+}
+@media (max-height: 540px) and (min-width:600px) {
+  #hero { min-height: max(412px, 100svh) }
+  .hero-content { padding-block: 93px 38px }
+  #hero h1 { font-size: 8.3vw; margin-block: 12px 18px }
+  #hero .slider { bottom: 24px; right: 0; width: auto }
+  #hero .slide-info { display: none }
+  #next-frame { width: 11vw; bottom: 31% }
+  #hero .primary { min-height: 42px; padding-inline: 14px }
+}

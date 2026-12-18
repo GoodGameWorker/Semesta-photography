@@ -1,0 +1,286 @@
+/* Paket fotografi */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+#from-gallery { display: flex; margin: 24px auto 0; width: fit-content }
+#pricelist {
+  --edge: max(5vw, (100vw - 1520px)/2);
+  scroll-margin-top: 10px;
+  padding-block: clamp(32px, 4.7svh, 68px) 26px;
+  background: radial-gradient(ellipse at 17% 48%, #33291c7d, transparent 57%), #121210;
+  border-block: 1px solid #ebd6af17;
+}
+#pricelist .wrap { width: auto; margin-inline: var(--edge) }
+#pricelist .section-top { flex-direction: row; justify-content: space-between; align-items: flex-end; gap: 10px; margin: 0 0 22px }
+#prices-title { font-size: clamp(50px, 4.45vw, 76px); margin: 7px 0 0 }
+#prices-title em { color: #edcf9f; font-weight: 500 }
+.pack-nav, #pack-index, .popular, .open-detail span, .specs, .specs span { display: flex; align-items: center }
+.pack-nav { gap: 10px; padding-bottom: 4px }
+.pack-nav .circle { border-color: #e6c58d77; color: var(--gold) }
+#pack-index { gap: 12px; color: var(--soft); margin-right: 14px; font-size: 13px; font-variant-numeric: tabular-nums }
+#pack-index b { font-size: 16px; font-weight: 600; color: var(--gold) }
+#pack-index span:first-of-type { width: 68px; height: 1px; background: #e7c58d66 }
+#packages {
+  position: relative; display: flex; gap: clamp(12px, 1.25vw, 24px);
+  height: clamp(414px, 100svh - 310px, 595px);
+}
+.package { position: relative; flex: 1 1 0%; min-width: 0; --pad: clamp(11px, 1vw, 20px) }
+.peek-name { display: none }
+.package.chosen { flex-grow: 1.55 }
+.pack-face {
+  position: absolute; inset: 0; border-radius: 14px; overflow: hidden; isolation: isolate;
+  background: #1e1c19; color: #fffbf4; box-shadow: 0 8px 20px #0002;
+}
+.pack-face::after {
+  position: absolute; inset: 0; content: ''; border-radius: inherit;
+  border: 1px solid #fcf0da42; pointer-events: none; z-index: 4;
+}
+.chosen .pack-face::after { border-color: #edc98ac9 }
+.pack-face::before {
+  content: ''; background: linear-gradient(to right, transparent, #edc98a, #fff0be, #edc98a, transparent);
+  position: absolute; inset: 0 4% auto; height: 2px; z-index: 5;
+  transform: scaleX(0); transform-origin: center;
+}
+.chosen .pack-face::before { transform: scaleX(1) }
+.pack-image, .pack-image::after, .booking-photo, .booking-photo::after { position: absolute; inset: 0 }
+.pack-image, .booking-photo { overflow: hidden }
+.pack-image img, .booking-photo img { width: 100%; height: 100%; display: block; object-fit: cover }
+.pack-image img { height: 83%; object-position: center 35% }
+[data-key="pkg-wedding"] .pack-image img { object-position: 48% 42% }
+[data-key="pkg-prewedding"] .pack-image img { object-position: 50% 40% }
+[data-key="pkg-wisuda"] .pack-image img { object-position: 64% 40%; height: 70% }
+[data-key="pkg-event"] .pack-image img { object-position: 53% center; height: 64% }
+.pack-image::after {
+  content: ''; background: linear-gradient(180deg,#15120f54, transparent 28%, #11100f25 40%, #10100fe6 67%, #131211 83%);
+}
+[data-key="pkg-event"] .pack-image::after {
+  background: linear-gradient(180deg,#0c0b195c, transparent 28%, #13121c66 45%, #12121afa 64%, #15141b);
+}
+[data-key="pkg-wisuda"] .pack-image::after {
+  background: linear-gradient(180deg,#15120f4a, transparent 25%, #11100f10 40%, #11100fe0 62%, #131211 70%);
+}
+.pack-image .missing, .booking-photo .missing { margin: 20% auto; text-align: center }
+.pack-image .missing, .booking-photo .missing button { position: relative; z-index: 3 }
+.popular, .open-detail span {
+  position: absolute; top: var(--pad); min-height: 32px; border-radius: 99px; line-height: 1; white-space: nowrap;
+}
+.popular {
+  left: var(--pad); padding: 0 12px; gap: 6px;
+  color: #271c0c; background: #eccb93; font-size: 11px; font-weight: 700;
+}
+.popular svg, .open-detail svg { width: 15px; height: 15px }
+.open-detail { position: absolute; inset: 0; z-index: 1; text-align: right; border-radius: inherit }
+.open-detail span {
+  right: var(--pad); padding: 0 10px 0 13px; gap: 7px; background: #0c0c0b9e;
+  border: 1px solid #fff7ea8a; font-size: 12px; font-weight: 500;
+}
+.open-detail:focus-visible { outline-offset: -5px }
+.pack-caption { position: absolute; inset: auto var(--pad) var(--pad); z-index: 2; pointer-events: none }
+.pack-caption h3 {
+  line-height: 1.05; margin: 0 0 12px 4px; font-size: clamp(34px, 3.05vw, 53px);
+  text-shadow: 0 2px 14px #0009; transform-origin: bottom left;
+}
+.chosen h3 { transform: scale(1.19) }
+.glass {
+  border: 1px solid #fff4dc30; border-radius: 9px; padding: 14px;
+  background: linear-gradient(120deg, #fff6e817, #e7d6b70a), #211f1d7d;
+  box-shadow: inset 0 1px 1px #fffae708;
+}
+.chosen .glass {
+  border-color: #f1d5a752; background: linear-gradient(125deg,#f2ca8928,#ffdfa009),#211e1a8a;
+  backdrop-filter: blur(6px);
+}
+.rate small { display: block; font-size: 11px; line-height: 1.3; color: #ded9d0 }
+.rate strong { font: 500 clamp(21px,1.76vw,31px)/1.38 Jakarta; color: #f7dbab; letter-spacing: -.03em; white-space: nowrap }
+.specs { font-size: clamp(11px, .88vw, 15px); gap: clamp(8px, .8vw, 14px); margin: 8px 0 15px; color: #f6f2eb; line-height: 1.5 }
+.specs span { gap: 5px; white-space: nowrap }
+.specs svg { width: 15px; height: 15px; color: var(--gold) }
+.ask {
+  position: relative; pointer-events: auto; border-color: #efdbb880; border-radius: 5px; font-size: 13px;
+  width: 100%; min-height: 43px; padding: 0 8px; gap: 11px;
+}
+.ask svg { width: 16px; height: 16px }
+.chosen .ask { background: var(--gold); border-color: var(--gold); color: #1c1811 }
+.pack-dots { display: none }
+.custom { margin: 16px 0 0; text-align: center; color: var(--soft); font-size: 14px }
+.custom .text-link { margin-left: 8px; gap: 8px; min-height: 38px }
+.custom svg { width: 16px }
+
+@media (hover: hover) {
+  .open-detail:is(:hover,:focus-visible) span, .pack-nav .circle:hover, .ask:hover { color: var(--ink); border-color: #ffdfab; background: #ffdfab }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .package { transition: flex-grow .58s cubic-bezier(.22,.69,.21,1) }
+  .pack-face { transition: transform .22s ease-out }
+  .pack-face::after, .glass { transition: border-color .35s }
+  .pack-face::before { transition: transform .65s cubic-bezier(.16,.67,.2,1) }
+  .pack-image img { transition: transform .9s cubic-bezier(.23,.65,.24,1) }
+  .chosen .pack-image img { transform: scale(1.04) }
+  .pack-caption h3 { transition: transform .58s cubic-bezier(.22,.69,.21,1) }
+  .open-detail span { transition: background-color .24s, color .24s }
+  .open-detail svg { transition: transform .35s }
+  .open-detail:hover svg { transform: rotate(90deg) }
+  .ask:hover svg { translate: 2px -2px }
+  #pack-index b, #inclusions:not([hidden]), #planner:not([hidden]) { animation: rise .32s ease-out }
+}
+@media (min-width: 1080px) and (max-width: 1310px) {
+  #pricelist { --edge: 3.5vw }
+  .package.chosen { flex-grow: 1.35 }
+  .glass { padding: 11px 9px }
+  .specs, .specs span { gap: 5px }
+  .popular { font-size: 10px; padding: 0 8px; gap: 4px }
+  .open-detail span { font-size: 11px; padding-inline: 8px; gap: 3px }
+  .specs svg { width: 13px }
+}
+@media (min-width: 1311px) {
+  .glass { padding-inline: clamp(10px,.8vw,14px) }
+  .specs { gap: clamp(8px, .58vw, 14px) }
+}
+
+/* Gulir horizontal bawaan menjaga gestur vertikal halaman. */
+@media (max-width: 1079px) {
+  #pricelist { --edge: max(18px,5vw); --peek: clamp(34px, 9vw, 76px); padding-top: 30px }
+  #pricelist .wrap { max-width: 720px; margin-inline: auto; width: calc(100% - 2 * var(--edge)) }
+  #packages {
+    --gap: 14px; --card: calc(100% - var(--peek) - var(--gap));
+    gap: var(--gap); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain; scrollbar-width: none; margin-right: calc(-1 * min(var(--edge), 36px));
+    height: clamp(408px, 100svh - 318px, 552px);
+  }
+  #packages::-webkit-scrollbar { display: none }
+  #packages::after { content: ''; flex: 0 0 calc(100% - var(--card) - var(--gap)) }
+  .package, .package.chosen { flex: 0 0 var(--card); scroll-snap-align: start; --pad: clamp(14px,3.5vw,24px) }
+  .pack-face { box-shadow: none }
+  .package:not(.chosen) :is(.pack-caption,.popular,.open-detail span) { opacity: 0 }
+  .package:not(.chosen) .ask { pointer-events: none }
+  .package:not(.chosen) .peek-name {
+    position: absolute; z-index: 2; left: 0; bottom: 26px; width: var(--peek);
+    display: grid; place-items: center; pointer-events: none;
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    font: 500 23px/1 var(--serif); letter-spacing: .03em;
+  }
+  .pack-caption, .popular { transition: opacity .25s }
+  .pack-caption h3, .chosen h3 { font-size: clamp(42px, 8vw, 58px); transform: none }
+  .pack-dots:not(:empty) { display: flex; justify-content: center; margin-top: 4px }
+  .pack-dots button { width: 42px; height: 42px; display: grid; place-items: center }
+  .pack-dots button::before { content: ''; width: 33px; height: 3px; border-radius: 8px; background: #fff3; transition: background .24s }
+  .pack-dots [aria-pressed=true]::before { background: var(--gold) }
+  .specs { font-size: 13px; gap: 18px }
+  .ask { font-size: 14px; min-height: 46px }
+  .rate strong { font-size: 25px }
+  .custom { margin: 0; font-size: 13px }
+  .glass { padding: clamp(15px, 3vw, 21px) }
+}
+@media (max-width: 700px) {
+  #pack-index { display: none }
+  #pricelist .section-top { margin-bottom: 18px }
+  .pack-nav { gap: 7px; padding-bottom: 0 }
+  .pack-nav .circle { width: 41px; height: 41px }
+  #prices-title { font-size: clamp(36px, 9.85vw, 52px); margin-top: 8px }
+  .package-heading .label { font-size: 9px }
+  .custom .text-link { margin-left: 5px; min-height: 36px }
+}
+@media (min-width: 585px) and (max-width: 1079px) {
+  [data-key="pkg-wedding"] .pack-image img { object-position: 48% 33% }
+  [data-key="pkg-prewedding"] .pack-image img { object-position: 50% 31% }
+  .glass { padding-block: 14px }
+}
+@media (max-width: 500px) {
+  #packages { --gap: 12px; height: clamp(398px, 100svh - 308px, 565px) }
+  .custom .text-link { display: flex; width: fit-content; margin: 2px auto 0 }
+  #pricelist { padding-bottom: 19px }
+  .pack-caption h3 { font-size: 44px }
+}
+@media (max-width: 370px) {
+  #prices-title { font-size: 31px }
+  .pack-nav .circle { width: 36px; height: 36px }
+  .package, .package.chosen { --pad: 12px }
+  .specs { font-size: 12px; gap: 9px }
+  .glass { padding: 12px }
+  .custom { font-size: 12px }
+  .pack-caption h3 { font-size: 38px }
+}
+@media (max-height: 715px) {
+  #pricelist { padding-top: 20px }
+  #pricelist .section-top { margin-bottom: 14px }
+  .specs { margin: 5px 0 11px }
+  .glass { padding-block: 11px }
+}
+
+/* Detail dan perencanaan sesi */
+#inquiry {
+  width: min(890px, 94vw); max-width: none; max-height: 93dvh; overflow: auto;
+  border: 1px solid #e7c58d52; border-radius: 16px; background: #191917;
+  scrollbar-width: thin; scrollbar-color: #998363 transparent;
+}
+#inquiry .close { width: 38px; height: 38px; top: 14px; right: 14px; color: var(--paper); background: #11110ea6; border-color: #fff5 }
+.booking { display: grid; grid-template-columns: 38% minmax(0,1fr) }
+.booking-art { position: relative; overflow: hidden; min-height: 425px; display: flex; align-items: end; padding: 27px }
+.booking-photo::after { content: ''; background: linear-gradient(transparent 32%, #08070555 51%, #090906f2 98%) }
+#inquiry[data-key="pkg-wisuda"] img { object-position: 62% 50% }
+.booking-caption { position: relative }
+.booking-caption .label { font-size: 9px; gap: 9px; letter-spacing: .18em }
+.booking-caption .label::before { width: 22px }
+#subject { font-size: clamp(39px,4vw,53px); line-height: 1; margin: 14px 0 }
+#quote-price { font-size: 15px; color: #f7d6a1; font-weight: 600 }
+.booking-body { padding: 34px 34px 25px; align-self: center; min-width: 0 }
+#dialog-title { font-size: 41px; margin: 0 26px 20px 0; outline: none }
+#tag { color: var(--soft); font-size: 14px; margin-bottom: 18px }
+#feature-list { list-style: none; padding: 0; margin: 18px 0 24px }
+#feature-list li {
+  border-top: 1px solid var(--line); padding: 11px 0 11px 24px; margin: 0;
+  font-size: 14px; line-height: 1.55; position: relative;
+}
+#feature-list li::before { content: '✓'; position: absolute; left: 0; color: var(--gold) }
+#proceed { width: 100% }
+#planner { font-size: 13px; line-height: 1.5 }
+.fields { display: grid; grid-template-columns: 1fr 1.25fr; gap: 12px }
+.fields label { min-width: 0 }
+#planner label { font-weight: 600; display: block; font-size: 13px }
+#planner input, #message {
+  display: block; width: 100%; min-width: 0; font: 400 14px/1.55 Jakarta; color: var(--paper);
+  background: #10100f; border: 1px solid #f4d8a846; border-radius: 6px; padding: 10px 12px; margin-top: 7px;
+}
+#planner input { height: 45px }
+#planner input::placeholder { color: #bcb7ad }
+#planner input[aria-invalid=true] { border-color: #f6a184 }
+#message { resize: vertical; min-height: 122px }
+#date-error:not(:empty) { margin-top: 9px; color: #ffbda8 }
+.summary { padding: 12px 16px; margin: 17px 0; background: #e9bf780c; border-left: 2px solid var(--gold); overflow-wrap: anywhere }
+.summary strong { display: block; font-weight: 600; color: var(--gold); margin-bottom: 4px }
+#session-plan { color: var(--soft); margin-top: 3px }
+#guide, #feedback { color: var(--soft); font-size: 12px; overflow-wrap: anywhere }
+#guide { margin-block: 12px 17px }
+#feedback:not(:empty) { margin: 9px 0 0; color: var(--gold) }
+#planner .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
+#planner .button { padding: 0 12px; min-height: 46px; border-radius: 5px; font-size: 13px; gap: 8px }
+#planner .button:is(:disabled,[aria-disabled=true]) { opacity: .55; cursor: not-allowed }
+#back-detail { margin-top: 10px; min-height: 34px; font-size: 12px; border: 0 }
+#back-detail svg { width: 15px }
+@media (max-width: 800px) {
+  #inquiry { max-width: 534px }
+  .booking { display: block }
+  .booking-art { min-height: 152px; padding: 26px 20px 14px }
+  .booking-body { padding: 22px 22px 18px }
+  #subject { font-size: 37px; margin: 10px 0 4px }
+  .booking-photo img { object-position: center 35% }
+  .booking-photo::after { background: linear-gradient(65deg, #080704ef, #08070565 69%, transparent) }
+  #quote-price { font-size: 14px }
+  #dialog-title { font-size: 34px; margin-bottom: 15px }
+  #planner input, #message { font-size: 16px; padding: 9px }
+  #planner input[type=date] { appearance: none }
+  #planner .button { padding: 0 6px; font-size: 12px; gap: 5px }
+  #planner .actions { gap: 8px }
+  .summary { margin-block: 13px; padding: 10px 12px }
+  .fields { grid-template-columns: minmax(150px,1fr) 1fr }
+  #feature-list li { font-size: 13px; padding-block: 9px }
+}
+@media (max-width: 440px) {
+  .booking-body { padding-inline: 16px }
+  .booking-art { min-height: 135px }
+  #planner .button svg { width: 15px }
+}
+@media (max-width: 365px) {
+  .fields, #planner .actions { grid-template-columns: 1fr }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pack-face { transform: none !important }
+}

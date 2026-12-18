@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" fill="none" stroke="#ebce99" stroke-width="1.35">
+<circle cx="30" cy="30" r="19" stroke-width="1"/>
+<path d="M30 1C32 24 36 28 59 30 36 32 32 36 30 59 28 36 24 32 1 30 24 28 28 24 30 1Z" fill="#ebce99" stroke="none"/>
+
+<path d="M30 19V8" transform="rotate(15 30 30)"/>
+<path d="M30 19V8" transform="rotate(30 30 30)"/>
+<path d="M30 19V4" transform="rotate(45 30 30)"/>
+<path d="M30 19V8" transform="rotate(60 30 30)"/>
+<path d="M30 19V8" transform="rotate(75 30 30)"/>
+
+<path d="M30 19V8" transform="rotate(105 30 30)"/>
+<path d="M30 19V8" transform="rotate(120 30 30)"/>
+<path d="M30 19V4" transform="rotate(135 30 30)"/>
+<path d="M30 19V8" transform="rotate(150 30 30)"/>
+<path d="M30 19V8" transform="rotate(165 30 30)"/>
+
+<path d="M30 19V8" transform="rotate(195 30 30)"/>
+<path d="M30 19V8" transform="rotate(210 30 30)"/>
+<path d="M30 19V4" transform="rotate(225 30 30)"/>
+<path d="M30 19V8" transform="rotate(240 30 30)"/>
+<path d="M30 19V8" transform="rotate(255 30 30)"/>
+
+<path d="M30 19V8" transform="rotate(285 30 30)"/>
+<path d="M30 19V8" transform="rotate(300 30 30)"/>
+<path d="M30 19V4" transform="rotate(315 30 30)"/>
+<path d="M30 19V8" transform="rotate(330 30 30)"/>
+<path d="M30 19V8" transform="rotate(345 30 30)"/>
+</svg>

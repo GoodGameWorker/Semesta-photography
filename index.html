@@ -1,482 +1,203 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta
-    name="description"
-    content="Semesta Photography (@semesta.photographyy) — Jasa fotografi profesional untuk Wedding, Prewedding, Wisuda, dan Event dengan sentuhan editorial dan sinematik."
-  />
-  <meta name="theme-color" content="#0E0E10" />
-  <title>Semesta Photography — Mengabadikan Cerita dalam Cahaya</title>
-
-  <!-- Inline SVG Favicon agar bebas error 404 favicon.ico -->
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230E0E10'/%3E%3Crect x='5' y='5' width='54' height='54' rx='9' fill='none' stroke='%23C8A97E' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='34' fill='%23C8A97E'%3ES%3C/text%3E%3C/svg%3E"
-  />
-
-  <!-- Google Fonts: Cormorant Garamond (Heading) & Plus Jakarta Sans (Body & UI) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
-
-  <!-- Native CSS3 Stylesheet -->
-  <link rel="stylesheet" href="css/style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11110f">
+  <meta name="description" content="Semesta Photography menawarkan sesi wedding, prewedding, wisuda, dan event. Lihat inspirasi foto, bandingkan paket, dan tanyakan jadwal sesi.">
+  <title>Semesta Photography — Wedding, Prewedding, Wisuda &amp; Event</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <link rel="stylesheet" href="css/packages.css">
+  <link rel="stylesheet" href="css/editorial.css">
+  <script type="module" src="js/main.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
-
-  <!-- ==================== STICKY NAVBAR ==================== -->
-  <header class="site-header" id="site-header">
-    <div class="container navbar">
-      <a href="#hero" class="brand-logo" aria-label="Semesta Photography Beranda">
-        <span class="brand-logo__mark" aria-hidden="true"></span>
-        <span class="brand-logo__text" id="nav-brand-name">Semesta Photography</span>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="print" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m3 18 5-5 3 3 5-6 5 6"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0C13 9 15 11 24 12 15 13 13 15 12 24 11 15 9 13 0 12 9 11 11 9 12 0Z"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V3h13v1"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h20m-8-8 8 8-8 8"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M7.5 3v4m9-4v4"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.6" r=".55"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Lewati navigasi</a>
+  <header id="header">
+    <div class="wrap bar">
+      <a class="brand" href="#hero" aria-label="Semesta Photography, beranda">
+        <img src="assets/mark.svg" alt="" width="48" height="48">
+        <span>Semesta<small>Photography</small></span>
       </a>
-
-      <nav class="navbar__nav" aria-label="Navigasi utama">
-        <ul class="navbar__links">
-          <li><a href="#portfolio" class="navbar__link">Portfolio</a></li>
-          <li><a href="#pricelist" class="navbar__link">Pricelist</a></li>
-          <li><a href="#tentang" class="navbar__link">Tentang</a></li>
-        </ul>
+      <nav id="navigation" aria-label="Navigasi utama">
+        <a href="#hero" aria-current="location">Beranda</a>
+        <a href="#portfolio">Portofolio</a>
+        <a href="#pricelist">Paket &amp; Harga</a>
+        <a href="#tentang">Tentang</a>
       </nav>
-
-      <div class="navbar__actions">
-        <a
-          href="#kontak"
-          id="nav-wa-cta"
-          class="btn btn--primary btn--sm navbar__cta"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
-          </svg>
-          <span>Book via WA</span>
-        </a>
-
-        <button
-          type="button"
-          class="hamburger"
-          id="menu-toggle"
-          aria-label="Buka menu navigasi"
-          aria-expanded="false"
-          aria-controls="mobile-drawer"
-        >
-          <span class="hamburger__line"></span>
-          <span class="hamburger__line"></span>
-          <span class="hamburger__line"></span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- ==================== MOBILE DRAWER ==================== -->
-  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
-  <aside
-    class="mobile-drawer"
-    id="mobile-drawer"
-    aria-label="Menu navigasi mobile"
-    aria-hidden="true"
-  >
-    <div class="mobile-drawer__header">
-      <span class="brand-logo__text" id="drawer-brand-name">Semesta Photography</span>
-      <button
-        type="button"
-        class="mobile-drawer__close"
-        id="drawer-close"
-        aria-label="Tutup menu navigasi"
-      >
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
+      <a class="contact-link" href="#kontak">Kontak <svg><use href="#diagonal"/></svg></a>
+      <button class="circle" id="menu-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg>
       </button>
     </div>
-
-    <nav class="mobile-drawer__nav" aria-label="Tautan mobile">
-      <ul class="mobile-drawer__links">
-        <li><a href="#portfolio" class="mobile-drawer__link">Portfolio</a></li>
-        <li><a href="#pricelist" class="mobile-drawer__link">Pricelist</a></li>
-        <li><a href="#tentang" class="mobile-drawer__link">Tentang Kami</a></li>
-        <li><a href="#kontak" class="mobile-drawer__link">Kontak &amp; Studio</a></li>
-      </ul>
-    </nav>
-
-    <div class="mobile-drawer__footer">
-      <a
-        href="#kontak"
-        id="drawer-wa-cta"
-        class="btn btn--primary btn--full"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Book via WA
-      </a>
-      <a
-        href="https://www.instagram.com/semesta.photographyy"
-        id="drawer-ig-link"
-        class="mobile-drawer__social"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        @semesta.photographyy
-      </a>
-    </div>
-  </aside>
-
-  <!-- ==================== MAIN CONTENT ==================== -->
-  <main id="main-content">
-    <!-- 1. HERO SECTION (100vh) -->
-    <section class="hero" id="hero" aria-label="Beranda Semesta Photography">
-      <div class="hero__media" aria-hidden="true">
-        <img
-          id="hero-bg-image"
-          class="hero__bg-img"
-          src=""
-          alt=""
-          decoding="async"
-          fetchpriority="high"
-        />
-        <div class="hero__overlay"></div>
+  </header>
+  <main id="main">
+    <section id="hero" aria-label="Semesta Photography">
+      <div id="cover" class="photo">
+        <img src="./assets/images/pw-03.jpg" alt="Pasangan berbusana pengantin di tepi pantai" fetchpriority="high">
       </div>
-
-      <div class="container hero__content">
-        <p class="hero__eyebrow reveal" id="hero-eyebrow">Semesta Photography &middot; Visual Storytelling</p>
-        <h1 class="hero__title reveal" id="hero-title">
-          Merangkai Cahaya,<br /><em>Mengabadikan Cerita</em>
-        </h1>
-        <p class="hero__subtitle reveal" id="hero-subtitle">
-          Layanan fotografi Wedding, Prewedding, Wisuda, dan Event dengan sentuhan editorial yang hangat, intim, dan tak lekang oleh waktu.
-        </p>
-
-        <div class="hero__actions reveal">
-          <a href="#portfolio" class="btn btn--primary btn--lg">Lihat Portofolio</a>
-          <a href="#pricelist" class="btn btn--outline btn--lg">Cek Pricelist</a>
+      <div class="skyline" aria-hidden="true"><i></i><i></i></div>
+      <div class="wrap hero-content">
+        <div class="hero-type">
+          <p id="location" class="label">Fotografi editorial</p>
+          <h1><span id="tagline">Merangkai</span> <em id="light">Cahaya,</em> <span id="accent">Mengabadikan Cerita</span></h1>
+          <div class="actions">
+            <a class="button primary" href="#portfolio">Lihat Portofolio <svg class="down"><use href="#arrow"/></svg></a>
+            <button class="button" data-inquiry="schedule"><svg><use href="#calendar"/></svg>Cek Jadwal</button>
+          </div>
+        </div>
+        <button id="next-frame" hidden aria-label="Tampilkan foto berikutnya"><span></span><svg><use href="#diagonal"/></svg></button>
+        <div class="slider" role="group" aria-label="Kontrol foto sampul" hidden>
+          <div class="slide-info" aria-live="off" aria-atomic="true">
+            <span id="category"></span>
+            <span class="slide-count"><b>01</b><span class="track"><span></span></span><span id="total"></span></span>
+          </div>
+          <button id="playback" class="circle" aria-label="Jeda tayangan" title="Jeda tayangan">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14M16 5v14"/><path class="play" d="M7 4v16l13-8z"/></svg>
+          </button>
+          <button id="back" class="circle" aria-label="Foto sampul sebelumnya"><svg class="left"><use href="#arrow"/></svg></button>
+          <button id="forward" class="circle" aria-label="Foto sampul berikutnya"><svg><use href="#arrow"/></svg></button>
         </div>
       </div>
-
-      <div class="container hero__bottom">
-        <a
-          href="https://www.instagram.com/semesta.photographyy"
-          id="hero-ig-link"
-          class="hero__meta-link"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          @semesta.photographyy
-        </a>
-        <a href="#portfolio" class="hero__scroll" aria-label="Gulir ke bagian portofolio">
-          <span class="hero__scroll-text">Gulir</span>
-          <span class="hero__scroll-line" aria-hidden="true"></span>
-        </a>
-        <span class="hero__meta-label" id="hero-location-badge">Indonesia</span>
-      </div>
     </section>
-
-    <!-- 2. GALERI PORTOFOLIO -->
-    <section class="section portfolio" id="portfolio" aria-labelledby="portfolio-heading">
-      <div class="container">
-        <div class="section-header section-header--split reveal">
+    <noscript>Aktifkan JavaScript untuk melihat galeri, paket, dan kontak studio.</noscript>
+    <div id="studio-error" class="wrap" role="status"></div>
+    <section class="wrap section" id="portfolio" aria-labelledby="gallery-title">
+      <div class="section-top">
+        <div>
+          <p class="label">Inspirasi Foto</p>
+          <h2 id="gallery-title">Porto<em>folio</em></h2>
+        </div>
+        <div id="filters" role="group" aria-label="Kategori foto"></div>
+      </div>
+      <p class="credit-note">Foto ilustrasi dari <a href="https://github.com/GoodGameWorker/Semesta-photography/blob/main/assets/images/SUMBER.md" target="_blank" rel="noopener noreferrer">Unsplash <svg><use href="#diagonal"/></svg></a></p>
+      <div id="gallery-error" role="status"></div>
+      <div id="grid"></div>
+      <button class="text-link" id="more" hidden aria-expanded="false" aria-controls="grid"></button>
+      <a class="text-link" id="from-gallery" href="#pricelist" hidden><span></span><svg><use href="#arrow"/></svg></a>
+    </section>
+    <section id="pricelist" class="section" aria-labelledby="prices-title">
+      <div class="wrap">
+        <div class="section-top package-heading">
           <div>
-            <p class="eyebrow">Karya Pilihan</p>
-            <h2 class="section-title" id="portfolio-heading">Galeri Portofolio</h2>
+            <p class="label">Layanan Fotografi</p>
+            <h2 id="prices-title">Paket <em>&amp; Harga</em></h2>
           </div>
-          <p class="section-desc">
-            Setiap bingkai dirancang untuk menangkap emosi paling jujur—dari janji suci pernikahan hingga perayaan kelulusan yang penuh bangga.
-          </p>
+          <div class="pack-nav" hidden>
+            <span id="pack-index" aria-hidden="true"></span>
+            <button class="circle" id="pack-prev" aria-label="Paket sebelumnya" aria-controls="packages"><svg class="left"><use href="#arrow"/></svg></button>
+            <button class="circle" id="pack-next" aria-label="Paket berikutnya" aria-controls="packages"><svg><use href="#arrow"/></svg></button>
+          </div>
         </div>
-
-        <div
-          class="portfolio__filters reveal"
-          id="portfolio-filters"
-          role="group"
-          aria-label="Filter kategori portofolio"
-        >
-          <!-- Tombol kategori dirender dinamis oleh js/main.js -->
-        </div>
-
-        <div
-          class="portfolio__grid"
-          id="portfolio-grid"
-          aria-live="polite"
-        >
-          <!-- Kartu foto dirender dinamis oleh js/main.js -->
-        </div>
+        <div id="price-error" role="status"></div>
+        <div id="packages" role="region" aria-label="Pilihan paket" aria-roledescription="karusel"></div>
+        <div class="pack-dots" role="group" aria-label="Pilih paket"></div>
+        <span class="sr-only" id="active-package" aria-live="polite" aria-atomic="true"></span>
+        <p class="custom">Butuh sesi di luar kota atau tambahan waktu? <button class="text-link" data-inquiry="custom">Tanya paket khusus <svg><use href="#diagonal"/></svg></button></p>
       </div>
     </section>
-
-    <!-- 3. PRICELIST / PAKET JASA -->
-    <section class="section section--tinted pricelist" id="pricelist" aria-labelledby="pricelist-heading">
-      <div class="container">
-        <div class="section-header section-header--center reveal">
-          <p class="eyebrow">Investasi Momen</p>
-          <h2 class="section-title" id="pricelist-heading">Pricelist &amp; Paket Jasa</h2>
-          <p class="section-desc">
-            Pilihan paket transparan dan fleksibel untuk berbagai kebutuhan dokumentasi Anda. Klik paket untuk langsung berkonsultasi via WhatsApp.
-          </p>
-        </div>
-
-        <div class="pricelist__grid" id="pricelist-grid">
-          <!-- Kartu paket dirender dinamis oleh js/main.js -->
-        </div>
-
-        <p class="pricelist__note reveal">
-          Membutuhkan paket khusus (custom) untuk luar kota atau durasi tambahan?
-          <a href="#kontak" id="pricelist-custom-wa" target="_blank" rel="noopener noreferrer">Diskusikan dengan tim kami via WhatsApp &rarr;</a>
-        </p>
-      </div>
-    </section>
-
-    <!-- 4. TENTANG KAMI & TESTIMONI -->
-    <section class="section about" id="tentang" aria-labelledby="about-heading">
-      <div class="container">
-        <div class="about__layout">
-          <div class="about__media reveal">
-            <div class="about__frame">
-              <img
-                id="about-image"
-                src=""
-                alt="Fotografer Semesta Photography sedang mengabadikan momen"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div class="about__badge" id="about-floating-badge">
-              <span class="about__badge-label">Est. 2021</span>
-              <span class="about__badge-text">Editorial &amp; Candid</span>
-            </div>
-          </div>
-
-          <div class="about__content reveal">
-            <p class="eyebrow" id="about-eyebrow">Tentang Kami</p>
-            <h2 class="section-title" id="about-heading">Menjaga Rasa Tetap Hidup dalam Setiap Frame</h2>
-            <div class="about__paragraphs" id="about-paragraphs">
-              <!-- Paragraf profil dirender dinamis oleh js/main.js -->
-            </div>
-            <div class="about__stats" id="about-stats">
-              <!-- Statistik studio dirender dinamis oleh js/main.js -->
-            </div>
-          </div>
-        </div>
-
-        <!-- Testimoni Klien -->
-        <div class="testimonials" aria-labelledby="testimonials-heading">
-          <div class="section-header section-header--center reveal">
-            <p class="eyebrow">Cerita Klien</p>
-            <h3 class="section-title section-title--sm" id="testimonials-heading">
-              Kepercayaan yang Kami Jaga
-            </h3>
-          </div>
-
-          <div class="testimonials__grid" id="testimonials-grid">
-            <!-- Kartu testimoni dirender dinamis oleh js/main.js -->
-          </div>
+    <section id="tentang" class="wrap section">
+      <div class="profile">
+        <div class="studio-still"><div class="photo" id="studio-photo"></div><img src="assets/images/pw-02.jpg" loading="lazy" alt="Dua tangan dan buket bunga" class="studio-inset"><img class="seal" src="assets/mark.svg" alt=""></div>
+        <div>
+          <p class="label" id="about-label"></p>
+          <h2 id="about-title">Di balik <em>Semesta</em></h2>
+          <div id="about"></div>
+          <a href="#kontak" class="text-link">Hubungi studio <svg><use href="#arrow"/></svg></a>
         </div>
       </div>
     </section>
   </main>
-
-  <!-- ==================== FOOTER & KONTAK ==================== -->
-  <footer class="site-footer" id="kontak">
-    <div class="container">
-      <!-- CTA Band -->
-      <div class="footer-cta reveal">
-        <div class="footer-cta__text">
-          <p class="eyebrow">Mulai Cerita Anda</p>
-          <h2 class="footer-cta__title">Siap Mengabadikan Momen Berharga Anda?</h2>
+  <footer id="kontak">
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <p class="label">Kontak Studio</p>
+          <h2>Ceritakan <em>rencana Anda</em></h2>
+          <button class="button primary" data-inquiry="schedule"><svg><use href="#calendar"/></svg>Cek Jadwal</button>
         </div>
-        <div class="footer-cta__actions">
-          <a
-            href="#kontak"
-            id="footer-wa-btn"
-            class="btn btn--primary btn--lg"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
-            </svg>
-            <span>Hubungi via WhatsApp</span>
-          </a>
-          <a
-            href="https://www.instagram.com/semesta.photographyy"
-            id="footer-ig-btn"
-            class="btn btn--outline btn--lg"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-            </svg>
-            <span>Instagram</span>
-          </a>
+        <div class="social">
+          <p>Diskusikan tanggal, lokasi, dan konsep sesi Anda lewat Instagram.</p>
+          <a data-instagram target="_blank" rel="noopener noreferrer"><svg><use href="#instagram"/></svg><span id="handle"></span></a>
+
         </div>
       </div>
-
-      <!-- Footer Grid -->
-      <div class="footer-grid">
-        <div class="footer-col footer-col--brand">
-          <a href="#hero" class="brand-logo">
-            <span class="brand-logo__mark" aria-hidden="true"></span>
-            <span class="brand-logo__text" id="footer-brand-name">Semesta Photography</span>
-          </a>
-          <p class="footer-brand-desc" id="footer-tagline">
-            Studio fotografi editorial &amp; dokumentasi momen spesial untuk Wedding, Prewedding, Wisuda, dan Event.
-          </p>
-        </div>
-
-        <div class="footer-col">
-          <h3 class="footer-col__title">Navigasi</h3>
-          <ul class="footer-list">
-            <li><a href="#hero">Beranda</a></li>
-            <li><a href="#portfolio">Galeri Portofolio</a></li>
-            <li><a href="#pricelist">Pricelist &amp; Paket</a></li>
-            <li><a href="#tentang">Tentang Kami</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h3 class="footer-col__title">Studio &amp; Operasional</h3>
-          <ul class="footer-info">
-            <li>
-              <span class="footer-info__label">Domisili Studio</span>
-              <span class="footer-info__value" id="footer-address">-</span>
-            </li>
-            <li>
-              <span class="footer-info__label">Jam Operasional</span>
-              <span class="footer-info__value" id="footer-hours">-</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h3 class="footer-col__title">Kontak Langsung</h3>
-          <ul class="footer-info">
-            <li>
-              <span class="footer-info__label">Instagram</span>
-              <a
-                href="https://www.instagram.com/semesta.photographyy"
-                id="footer-ig-link"
-                class="footer-info__link"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                @semesta.photographyy
-              </a>
-            </li>
-            <li>
-              <span class="footer-info__label">WhatsApp</span>
-              <a
-                href="#kontak"
-                id="footer-wa-text-link"
-                class="footer-info__link"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Chat Admin Semesta
-              </a>
-            </li>
-            <li>
-              <span class="footer-info__label">Email</span>
-              <a href="mailto:hello@semestaphotography.id" id="footer-email-link" class="footer-info__link">
-                hello@semestaphotography.id
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <p class="footer-copyright" id="footer-copyright">
-          &copy; 2026 Semesta Photography. Seluruh hak cipta dilindungi.
-        </p>
-        <p class="footer-credit">Dibuat dengan penuh cinta untuk setiap cerita.</p>
-      </div>
+      <div class="copyright"><span id="credit"></span><a class="source-link" href="https://github.com/GoodGameWorker/Semesta-photography/blob/main/assets/images/SUMBER.md" target="_blank" rel="noopener noreferrer">Foto ilustrasi dari Unsplash <svg><use href="#diagonal"/></svg></a><a href="#hero">Ke atas <svg class="up"><use href="#arrow"/></svg></a></div>
     </div>
   </footer>
-
-  <!-- ==================== LIGHTBOX MODAL ==================== -->
-  <div
-    class="lightbox"
-    id="lightbox"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="lightbox-title"
-    aria-hidden="true"
-    hidden
-  >
-    <div class="lightbox__backdrop" id="lightbox-backdrop"></div>
-
-    <div class="lightbox__container">
-      <div class="lightbox__topbar">
-        <span class="lightbox__counter" id="lightbox-counter">01 / 12</span>
-        <button
-          type="button"
-          class="lightbox__close"
-          id="lightbox-close"
-          aria-label="Tutup lightbox"
-        >
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-
-      <button
-        type="button"
-        class="lightbox__nav lightbox__nav--prev"
-        id="lightbox-prev"
-        aria-label="Foto sebelumnya"
-      >
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <polyline points="15 18 9 12 15 6"></polyline>
-        </svg>
-      </button>
-
-      <figure class="lightbox__figure">
-        <div class="lightbox__stage">
-          <div class="lightbox__loader" id="lightbox-loader" aria-hidden="true"></div>
-          <img
-            id="lightbox-image"
-            class="lightbox__img"
-            src=""
-            alt=""
-            decoding="async"
-          />
-        </div>
-        <figcaption class="lightbox__caption">
-          <div class="lightbox__caption-main">
-            <span class="lightbox__category" id="lightbox-category">Wedding</span>
-            <h3 class="lightbox__title" id="lightbox-title">Judul Foto</h3>
-          </div>
-          <p class="lightbox__meta" id="lightbox-meta">Lokasi &middot; Tahun</p>
-        </figcaption>
-      </figure>
-
-      <button
-        type="button"
-        class="lightbox__nav lightbox__nav--next"
-        id="lightbox-next"
-        aria-label="Foto berikutnya"
-      >
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <polyline points="9 18 15 12 9 6"></polyline>
-        </svg>
-      </button>
+  <dialog id="menu" aria-label="Menu navigasi">
+    <div class="menu-top"><img width="42" height="42" src="assets/mark.svg" alt="Semesta Photography">
+      <button class="circle" data-close aria-label="Tutup menu" autofocus><svg><use href="#cross"/></svg></button>
     </div>
-  </div>
-
-  <!-- Vanilla JS ES Module Entrypoint -->
-  <script type="module" src="js/main.js"></script>
+    <nav aria-label="Navigasi seluler"></nav>
+  </dialog>
+  <dialog id="viewer" aria-label="Foto ukuran penuh">
+    <button class="circle close" data-close aria-label="Tutup foto" autofocus><svg><use href="#cross"/></svg></button>
+    <button class="circle" id="previous" aria-label="Foto sebelumnya"><svg class="left"><use href="#arrow"/></svg></button>
+    <div id="frame" class="photo"></div>
+    <button class="circle" id="next" aria-label="Foto berikutnya"><svg><use href="#arrow"/></svg></button>
+    <div class="caption" aria-live="polite">
+      <p id="photo-title"></p>
+      <p id="meta"></p>
+    </div>
+    <span id="counter"></span>
+  </dialog>
+  <dialog id="inquiry" aria-labelledby="subject dialog-title">
+    <button class="circle close" data-close aria-label="Tutup dialog" autofocus><svg><use href="#cross"/></svg></button>
+    <div class="booking">
+      <div class="booking-art">
+        <div class="booking-photo"></div>
+        <div class="booking-caption">
+          <p class="label">Semesta Photography</p>
+          <h2 id="subject"></h2>
+          <div id="quote-price"></div>
+        </div>
+      </div>
+      <div class="booking-body">
+        <h3 id="dialog-title" tabindex="-1"></h3>
+        <div id="inclusions">
+          <p id="tag"></p>
+          <ul id="feature-list"></ul>
+          <button class="button primary" id="proceed">Tanya Paket <svg><use href="#arrow"/></svg></button>
+        </div>
+        <div id="planner">
+          <div class="fields">
+            <label for="session-date">Tanggal sesi<input type="date" id="session-date" aria-describedby="date-error"></label>
+            <label for="venue">Lokasi<input id="venue" placeholder="Kota atau tempat" maxlength="110" autocomplete="off"></label>
+          </div>
+          <p role="alert" id="date-error"></p>
+          <div class="summary" aria-live="polite" aria-atomic="true">
+            <strong>Ringkasan sesi</strong>
+            <p id="session-description"></p>
+            <p id="session-plan"></p>
+          </div>
+          <label for="message">Pesan untuk studio</label>
+          <textarea id="message" rows="5" spellcheck="false"></textarea>
+          <p id="guide"></p>
+          <div class="actions">
+            <button class="button primary" id="copy"><svg><use href="#copy-icon"/></svg>Salin Pesan</button>
+            <a class="button" id="send" target="_blank" rel="noopener noreferrer"><span></span><svg><use href="#diagonal"/></svg></a>
+          </div>
+          <p id="feedback" role="status"></p>
+          <button id="back-detail" class="text-link"><svg class="left"><use href="#arrow"/></svg>Detail paket</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
 </body>
 </html>

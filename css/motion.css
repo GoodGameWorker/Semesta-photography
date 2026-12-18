@@ -1,0 +1,159 @@
+/* Sampul. Dua lapisan foto hanya diperlukan selama peralihan. */
+#hero { overflow: hidden; overflow: clip }
+#cover { background: var(--ink) }
+#cover > div { position: absolute; inset: 0; overflow: hidden; background: #10110f }
+#cover .outgoing { pointer-events: none }
+#cover .missing { position: absolute; top: 23%; right: 16% }
+#cover img { transform-origin: 67% 41% }
+#cover [data-scene="pw-03"] img {
+  width: 74%; left: auto; object-position: center 30%;
+  transform-origin: 50% 38%;
+}
+#cover [data-scene="pw-03"]::after, #cover [data-scene="ws-02"]::after {
+  position: absolute; inset: 0; content: '';
+  background: linear-gradient(90deg, #10110f 26%, #10110f91 44%, transparent 63%),
+              linear-gradient(#11110f61, transparent 38%, #09090880);
+}
+#cover [data-scene="ws-02"] img { object-position: 50% 60% }
+#cover [data-scene="ws-02"]::after {
+  background: linear-gradient(110deg, #0f0d0ac7, #0f0d0a88 38%, transparent 72%),
+              linear-gradient(#18161078, transparent 30%);
+}
+#cover [data-scene="ev-03"] img { object-position: 50% 72% }
+#cover [data-scene="ev-03"]::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(100deg, #0b0b0f20, #0b0b0f85 43%, transparent 71%),
+              linear-gradient(#0b0b0f6b, transparent 30%);
+}
+#hero::before { z-index: -1 }
+#tagline { display: block }
+.slider { gap: 10px }
+.slide-info { display: grid; gap: 4px; margin-right: 13px; text-shadow: 0 1px 4px #0006 }
+#category { color: #f1d6ab; text-transform: uppercase; font-size: 10px; line-height: 1.25; font-weight: 600; letter-spacing: .2em }
+.slide-count { margin-right: 0; line-height: 1.3 }
+.track { width: clamp(56px, 5.2vw, 98px) }
+#playback svg { stroke-width: 2.6 }
+#playback .play { fill: currentColor; stroke-width: 1 }
+#playback:not(.paused) .play, #playback.paused .pause { display: none }
+#playback.paused { border-color: var(--gold); color: var(--gold); background: #17160d99 }
+.slider button { background: #10100e38 }
+#intro, #lens { display: none }
+
+@media (min-width: 1081px) and (min-height: 650px) and (max-height: 820px) {
+  #hero { min-height: 90svh }
+}
+
+@media (max-width: 850px) {
+  .slide-info { margin-right: auto }
+  .slide-count { gap: 9px }
+  .track { width: clamp(42px, 16vw, 108px) }
+  #category { font-size: 9px }
+  #cover [data-scene="pw-03"] img { width: 100%; object-position: 50% 35% }
+  #cover [data-scene="pw-03"]::after {
+    background: linear-gradient(#11110f9c, transparent 24%, transparent 35%, #0909089c 72%, #09090888);
+  }
+  #cover [data-scene="ws-02"]::after {
+    background: linear-gradient(#11110f72, transparent 30%, #11110f54 54%, #11110f88 78%);
+  }
+  #cover [data-scene="ws-02"] img { object-position: 62% 55% }
+}
+@media (max-width: 650px) {
+  #cover [data-scene="pw-03"] img { height: 83%; object-position: center 43% }
+  #cover [data-scene="pw-03"]::after {
+    background: linear-gradient(#11110f77, transparent 28%, transparent 38%, #10110f8c 68%, #10110f 83%);
+  }
+  #cover [data-scene="ws-02"] img { object-position: 60% 50% }
+  #cover [data-scene="ev-03"] img { object-position: 55% center }
+  #cover [data-scene="ev-03"]::after {
+    background: linear-gradient(#0b0b0f66, transparent 25%, #0b0b0f66 63%, transparent 98%);
+  }
+  #cover .missing { top: 29%; left: 0; right: 0 }
+}
+@media (max-width: 360px) {
+  .slider { gap: 7px }
+  .track { width: 42px }
+  .slider .circle { width: 40px; height: 40px }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Logo hanya disisipkan melalui JS, tidak menangkap masukan apa pun. */
+  #intro {
+    display: grid; position: fixed; inset: 0; z-index: 19; place-items: center;
+    pointer-events: none; background: radial-gradient(ellipse at center, #1f1d17f2, #0c0d0bf7);
+    animation: intro-out 1470ms ease-in-out both;
+  }
+  #intro .brand { display: flex; flex-direction: column; gap: 20px }
+  #intro img { width: 92px; height: 92px; animation: star-in 1200ms cubic-bezier(.16,.7,.19,1) both }
+  #intro span { font-size: clamp(26px,4vw,45px); animation: rise .72s .14s both }
+  #intro small { font-size: .32em; margin-top: 9px; color: var(--gold) }
+  @keyframes intro-out {
+    0%, 51% { opacity: 1 }
+    100% { opacity: 0; visibility: hidden }
+  }
+  @keyframes star-in {
+    from { transform: rotate(-50deg) scale(.6); opacity: 0 }
+    65% { opacity: 1 }
+    to { transform: rotate(0) scale(1) }
+  }
+  @keyframes rise {
+    from { transform: translateY(11px); opacity: 0 }
+    to { transform: none; opacity: 1 }
+  }
+  @keyframes underline { from { transform: scaleX(0) } }
+  .brand img { transition: transform .65s cubic-bezier(.2,.7,.3,1) }
+  .brand:hover img { transform: rotate(45deg) }
+  #navigation a::after, #filters button::after, .label::before {
+    transform-origin: left; animation: underline .4s ease-out;
+  }
+  #filters button { transition: color .2s, transform .25s }
+  .card .info span, .card .info small { display: block; transition: transform .46s cubic-bezier(.2,.6,.3,1) }
+  .contact-link, .button, .circle, .text-link {
+    transition: color .24s, border-color .24s, background-color .24s, transform .24s;
+  }
+  a svg, button svg { transition: translate .28s ease, rotate .28s ease }
+  .button:active, .circle:active, .contact-link:active, #filters button:active { transform: scale(.96) }
+  details[open] > :not(summary) { animation: rise .28s ease-out }
+  summary::after { transition: rotate .3s }
+  details[open] summary::after { content: '+'; rotate: 45deg }
+  /* Transisi native mempertahankan close() dan Escape secara langsung. */
+  dialog, dialog::backdrop {
+    opacity: 0;
+    transition: opacity .21s, transform .25s cubic-bezier(.25,.72,.22,1),
+                display .25s allow-discrete, overlay .25s allow-discrete;
+  }
+  dialog[open], dialog[open]::backdrop { opacity: 1 }
+  #menu:not([open]) { transform: translateX(100%) }
+  #inquiry:not([open]) { transform: translateY(15px) scale(.98) }
+  @starting-style {
+    dialog[open], dialog[open]::backdrop { opacity: 0 }
+    #menu[open] { transform: translateX(100%) }
+    #inquiry[open] { transform: translateY(15px) scale(.98) }
+  }
+  #menu[open] nav a { animation: rise .35s .07s backwards }
+  #menu[open] nav a:nth-child(2) { animation-delay: .11s }
+  #menu[open] nav a:nth-child(3) { animation-delay: .15s }
+  #menu[open] nav a:nth-child(4) { animation-delay: .19s }
+  #menu[open] nav a:nth-child(5) { animation-delay: .23s }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .button:hover, .contact-link:hover { transform: translateY(-2px) }
+  .button:hover .down { translate: 0 3px }
+  .text-link:hover svg, #forward:hover svg, #next:hover svg { translate: 3px 0 }
+  #back:hover svg, #previous:hover svg { translate: -3px 0 }
+  .contact-link:hover svg, #send:hover svg { translate: 2px -2px }
+  [data-close]:hover svg { rotate: 90deg }
+  .card:is(:hover,:focus-visible) .info > * { transform: translateY(-5px) }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) and (min-width: 851px) {
+  #lens {
+    display: block; position: fixed; top: -23px; left: -23px;
+    pointer-events: none; width: 46px; height: 46px; z-index: 4;
+    border: 1px solid #ffe3ac; background: #1a140f24; border-radius: 50%;
+    opacity: 0; transition: opacity .16s;
+  }
+  #lens.over { opacity: 1 }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card:hover img { transform: none }
+  .track span { transform: none }
+}
